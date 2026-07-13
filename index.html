@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 몸을 깨우는 가장 안전하고 역동적인 움직임 - RE:FLOW</title>
+    <!-- Tailwind CSS (Aesthetics & Layout) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ocean: {
+                            25: '#F4FAFD', // 청량하고 투명한 연하늘색
+                            50: '#E4F4FD', // 맑고 투명한 시스루 수영장 물빛
+                            100: '#CBEBFC',
+                            200: '#90D4F7',
+                            600: '#0077B6', // 시원한 블루 크리스탈
+                            800: '#0B2545', // 딥 오션 블루 (신뢰/베이스)
+                            900: '#132A3A', // 깊은 어두운 블루
+                            950: '#071424'
+                        },
+                        sage: {
+                            50: '#F0F4F1',
+                            100: '#E8ECE9',
+                            500: '#8FA89B', // 소프트 세이지 그린 (치유/포인트)
+                            600: '#708E7F',
+                            700: '#556F62'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #F4FAFD;
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* 파도 애니메이션 효과 */
+        .wave-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        .wave-bg::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 140px;
+            background: linear-gradient(to top, #0B2545, transparent);
+            pointer-events: none;
+        }
+        /* 동적인 수영장 물결 무늬 질감 연출 */
+        .water-ripple {
+            background-image: radial-gradient(circle at 50% 50%, rgba(144, 212, 247, 0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-sage-500 selection:text-white water-ripple">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-ocean-25/90 backdrop-blur-md border-b border-ocean-100/40" id="main-header">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-full bg-ocean-800 flex items-center justify-center text-white transition-transform group-hover:scale-105 shadow-md shadow-ocean-800/10">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 fill-current text-ocean-50" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.9c-2.31-.44-4.14-2.27-4.58-4.58H8.5c.41 1.08 1.25 1.92 2.33 2.33v2.25zm.1-5.4H6.5c.41-1.08 1.25-1.92 2.33-2.33v2.33zm1.8 5.4v-2.25c1.08-.41 1.92-1.25 2.33-2.33h2.08c-.44 2.31-2.27 4.14-4.58 4.58zM15.1 11h2.4c-.41 1.08-1.25 1.92-2.33 2.33v-2.33z"/>
+                    </svg>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-ocean-800">RE:FLOW</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600">
+                <a href="#problem" class="hover:text-ocean-600 transition">라이프체크</a>
+                <a href="#solution" class="hover:text-ocean-600 transition">왜 수영인가</a>
+                <a href="#styles" class="hover:text-ocean-600 transition">영법 솔루션</a>
+                <a href="#playground" class="hover:text-ocean-600 transition">아쿠아 라운지</a>
+                <a href="#strengths" class="hover:text-ocean-600 transition">스포츠 강점</a>
+                <a href="#cta" class="hover:text-ocean-600 transition">시작하기</a>
+            </nav>
+            <div>
+                <a href="#cta" class="inline-flex items-center justify-center px-5 h-11 text-xs font-semibold uppercase tracking-wider text-white bg-ocean-600 hover:bg-ocean-800 rounded-full transition-all duration-200 shadow-lg shadow-ocean-600/20">
+                    무료 스타터 신청
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 bg-gradient-to-b from-ocean-100 via-ocean-25 to-ocean-50/40 overflow-hidden">
+        <!-- 배경 그래픽 (청량감 넘치는 물결 그라데이션) -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-gradient-to-br from-ocean-200/40 to-transparent rounded-full filter blur-3xl"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-gradient-to-tr from-sage-100/30 via-ocean-100/30 to-transparent rounded-full filter blur-3xl"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+            <!-- 에너지 & 스포츠 활력 배지 -->
+            <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-ocean-100 text-ocean-600 tracking-wider uppercase mb-8 shadow-sm border border-ocean-200/30">
+                ⚡ PREMIUM ACTIVE & MINDFUL SWIMMING
+            </span>
+            <!-- 메인 카피 -->
+            <h1 class="text-4xl md:text-6xl font-black text-ocean-800 tracking-tight leading-tight md:leading-[1.15] mb-8">
+                더 빠르게, 가장 자유롭게<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-ocean-600 via-ocean-800 to-sage-600">내 안의 에너지</span>를 깨우는 완벽한 트랙
+            </h1>
+            <!-- 서브 카피 -->
+            <p class="text-base md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-12 font-light">
+                부상 걱정에 짓눌려 무거운 지상 운동에 주저하고 계셨나요?<br class="hidden md:block">
+                수영은 중력에서 완전히 해방된 채, 폭발적인 에너지를 쏟아내고 단단한 근력을 기를 수 있는 가장 완벽하고 시원한 전신 스포츠입니다.
+            </p>
+            <!-- CTA 버튼 영역 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#cta" class="w-full sm:w-auto inline-flex items-center justify-center px-8 h-14 text-sm font-semibold text-white bg-ocean-800 hover:bg-ocean-900 rounded-xl transition-all duration-200 shadow-xl shadow-ocean-800/20 hover:-translate-y-0.5">
+                    1:1 맞춤 강습 체험하기
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+                <a href="#styles" class="w-full sm:w-auto inline-flex items-center justify-center px-8 h-14 text-sm font-semibold text-ocean-800 bg-white/80 hover:bg-white border border-ocean-200 rounded-xl transition-all duration-200 hover:-translate-y-0.5 shadow-sm">
+                    영법 프로그램 구경하기
+                </a>
+            </div>
+            
+            <!-- 하단 스크롤 인디케이터 -->
+            <div class="mt-20 animate-bounce">
+                <a href="#problem" class="text-ocean-600/60 hover:text-ocean-800 inline-block transition">
+                    <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 라이프체크 & 공감 (PROBLEM) -->
+    <section id="problem" class="py-24 bg-gradient-to-b from-ocean-50/40 via-ocean-100/20 to-ocean-50/60 border-t border-ocean-100/50 fade-in-section">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- 왼쪽: 공감형 텍스트 -->
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold tracking-widest text-ocean-600 uppercase block mb-3">ACTIVE CHALLENGE</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-ocean-800 tracking-tight leading-tight mb-6">
+                        땀 흘리며 달리는 즐거움,<br>
+                        <span class="border-b-4 border-sage-500/20 pb-1">부상 두려움에 포기하셨나요?</span>
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed mb-6 font-light">
+                        러닝, 웨이트 트레이닝, 테니스… 아드레날린이 솟구치지만 매번 발목이나 무릎, 허리에 찾아오는 찌릿한 경고 신호 때문에 주저하게 됩니다.<br><br>
+                        지상에서의 거친 충격 없이도, 온몸의 근육을 터뜨리고 심장을 힘차게 뛰게 만드는 진짜 스포츠가 있습니다. 이제 물결을 가르는 스릴에 집중해 보세요.
+                    </p>
+                </div>
+
+                <!-- 오른쪽: 미니 자가 진단 카드 -->
+                <div class="lg:col-span-7 bg-white/80 backdrop-blur-md rounded-3xl p-8 border border-ocean-200/50 shadow-lg shadow-ocean-100/50">
+                    <h3 class="text-lg font-bold text-ocean-800 mb-2 flex items-center">
+                        <span class="w-3 h-3 rounded-full bg-ocean-600 mr-2 shadow-sm animate-pulse"></span>
+                        나에게 맞는 운동 피트니스 진단
+                    </h3>
+                    <p class="text-sm text-slate-500 mb-6">원하는 운동 효과와 현재 신체 상태를 체크해 보세요.</p>
+                    
+                    <div class="space-y-3" id="diagnosis-list">
+                        <button onclick="toggleDiagnosis(this)" class="w-full text-left p-4 rounded-xl border border-slate-200 bg-white/60 hover:border-ocean-600 transition-all duration-150 flex items-start gap-3 shadow-sm group">
+                            <span class="w-5 h-5 rounded-md border border-slate-300 bg-slate-50 flex items-center justify-center text-xs text-white shrink-0 mt-0.5 check-box transition-colors group-hover:border-ocean-600">✔</span>
+                            <span class="text-sm font-medium text-slate-700">무릎과 허리 충격 없이, 땀이 흥건할 정도의 강력한 유산소 효과를 원한다.</span>
+                        </button>
+                        <button onclick="toggleDiagnosis(this)" class="w-full text-left p-4 rounded-xl border border-slate-200 bg-white/60 hover:border-ocean-600 transition-all duration-150 flex items-start gap-3 shadow-sm group">
+                            <span class="w-5 h-5 rounded-md border border-slate-300 bg-slate-50 flex items-center justify-center text-xs text-white shrink-0 mt-0.5 check-box transition-colors group-hover:border-ocean-600">✔</span>
+                            <span class="text-sm font-medium text-slate-700">전신 탄탄한 데피니션(근육 형태)과 균형 잡힌 어깨라인을 만들고 싶다.</span>
+                        </button>
+                        <button onclick="toggleDiagnosis(this)" class="w-full text-left p-4 rounded-xl border border-slate-200 bg-white/60 hover:border-ocean-600 transition-all duration-150 flex items-start gap-3 shadow-sm group">
+                            <span class="w-5 h-5 rounded-md border border-slate-300 bg-slate-50 flex items-center justify-center text-xs text-white shrink-0 mt-0.5 check-box transition-colors group-hover:border-ocean-600">✔</span>
+                            <span class="text-sm font-medium text-slate-700">자주 숨이 차고 쉽게 지치며, 기초 체력과 심폐 능력을 빠르게 키우고 싶다.</span>
+                        </button>
+                        <button onclick="toggleDiagnosis(this)" class="w-full text-left p-4 rounded-xl border border-slate-200 bg-white/60 hover:border-ocean-600 transition-all duration-150 flex items-start gap-3 shadow-sm group">
+                            <span class="w-5 h-5 rounded-md border border-slate-300 bg-slate-50 flex items-center justify-center text-xs text-white shrink-0 mt-0.5 check-box transition-colors group-hover:border-ocean-600">✔</span>
+                            <span class="text-sm font-medium text-slate-700">체중 감소 효과와 동시에 지친 일상의 에너지를 리셋하는 짜릿함을 원한다.</span>
+                        </button>
+                    </div>
+
+                    <!-- 결과 도출 공간 -->
+                    <div class="mt-6 p-5 bg-ocean-50 rounded-2xl border border-ocean-200/50 hidden transition-all duration-300" id="diagnosis-result">
+                        <p class="text-sm text-ocean-800 font-bold mb-1.5 flex items-center gap-1.5">
+                            🏊‍♂️ 추천 스포츠 처방
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed" id="diagnosis-result-text"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 대안 제시 & 운동 메커니즘 (SOLUTION) -->
+    <section id="solution" class="py-24 bg-ocean-800 text-white wave-bg relative overflow-hidden fade-in-section">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0,50 Q25,30 50,50 T100,50 L100,100 L0,100 Z" fill="#0077B6"></path>
+            </svg>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-xs font-semibold tracking-widest text-ocean-200 uppercase block mb-3">ATHLETIC PHYSICS</span>
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+                    지상 운동의 2배 칼로리 소모,<br>완벽한 스피드를 선사하는 아쿠아 다이내믹
+                </h2>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base font-light">
+                    물의 저항은 공기보다 800배 강합니다. 물을 가르는 단순한 팔 흔들기 조차 최고의 트레이닝이 됩니다. 부드럽지만 한계에 도전하는 차원이 다른 저항 운동을 즐기세요.
+                </p>
+            </div>
+
+            <!-- 데이터 및 스포츠 메커니즘 시각화 -->
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <!-- 메커니즘 1 -->
+                <div class="bg-ocean-900/50 backdrop-blur-md p-8 rounded-2xl border border-white/5 shadow-inner">
+                    <div class="w-16 h-16 bg-ocean-600/20 text-ocean-200 rounded-full flex items-center justify-center mx-auto mb-6 border border-ocean-600/30">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <span class="text-4xl font-extrabold text-ocean-200 block mb-2">700 kcal</span>
+                    <h3 class="text-lg font-bold text-white mb-3">압도적인 칼로리 버닝</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed font-light">
+                        단 1시간 수영만으로 러닝이나 자전거 대비 거의 2배에 달하는 엄청난 칼로리를 소모하며 스마트한 체지방 감량을 보장합니다.
+                    </p>
+                </div>
+
+                <!-- 메커니즘 2 -->
+                <div class="bg-ocean-900/50 backdrop-blur-md p-8 rounded-2xl border border-white/5 shadow-inner">
+                    <div class="w-16 h-16 bg-ocean-600/20 text-ocean-200 rounded-full flex items-center justify-center mx-auto mb-6 border border-ocean-600/30">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <span class="text-4xl font-extrabold text-ocean-200 block mb-2">ALL MUSCLES</span>
+                    <h3 class="text-lg font-bold text-white mb-3">전신 협응 근육 발달</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed font-light">
+                        승모근, 광배근, 대퇴사두근 및 코어까지 전신 근육군을 유기적으로 동시에 자극하여 아름답고 다부진 체형 프레임을 빌드합니다.
+                    </p>
+                </div>
+
+                <!-- 메커니즘 3 -->
+                <div class="bg-ocean-900/50 backdrop-blur-md p-8 rounded-2xl border border-white/5 shadow-inner">
+                    <div class="w-16 h-16 bg-ocean-600/20 text-ocean-200 rounded-full flex items-center justify-center mx-auto mb-6 border border-ocean-600/30">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
+                    </div>
+                    <span class="text-4xl font-extrabold text-ocean-200 block mb-2">UP TO 20%</span>
+                    <h3 class="text-lg font-bold text-white mb-3">최고의 산소 섭취량</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed font-light">
+                        규칙적인 무호흡 패턴 제어 훈련을 바탕으로 폐활량과 심장 수축 능력을 크게 증진시켜 일상 활력을 완전히 바꿉니다.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. 수영 스타일 & 액티브 영법 (SWIMMING STYLES) -->
+    <section id="styles" class="py-24 bg-gradient-to-b from-ocean-50 to-ocean-100/40 border-t border-ocean-100/30 fade-in-section">
+        <div class="max-w-6xl mx-auto px-6">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-ocean-600 uppercase block mb-3">TAILORED FLOWS & SPORTS</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-ocean-800 tracking-tight mb-4">
+                    액티브 크루징부터 리셋 마인드까지 다채로운 솔루션
+                </h2>
+                <p class="text-slate-600 text-sm md:text-base font-light leading-relaxed">
+                    단순한 영법 전수를 넘어 몸을 활기차게 조각하는 스포티 코스부터, 하루의 피로를 평화롭게 가라앉히는 릴렉싱 코스까지 완벽하게 개인화된 커리큘럼을 제공합니다.
+                </p>
+            </div>
+
+            <!-- 수영 스타일 카드 그리드 -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- 스타일 1: 스포티 자유형 -->
+                <div class="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-ocean-100 shadow-sm hover:shadow-lg hover:border-ocean-600/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-ocean-50 text-ocean-600 flex items-center justify-center mb-5 group-hover:scale-105 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <span class="text-xs font-bold text-ocean-600 tracking-wider block mb-1">ACTIVE FREESTYLE</span>
+                    <h3 class="text-lg font-bold text-ocean-800 mb-3">자유형: 가속과 카디오</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed mb-4 font-light">
+                        물의 표면을 매끄럽게 가르는 강력한 롤링과 힘찬 킥으로 전신 유산소 효과를 극한으로 끌어올리는 하이피치 퍼포먼스 코스입니다.
+                    </p>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-ocean-50 text-ocean-600 text-[10px] font-semibold">
+                        🔥 고강도 심폐 지구력 & 전신 탄력
+                    </div>
+                </div>
+
+                <!-- 스타일 2: 파워풀 배영 -->
+                <div class="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-ocean-100 shadow-sm hover:shadow-lg hover:border-ocean-600/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-ocean-50 text-ocean-600 flex items-center justify-center mb-5 group-hover:scale-105 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <span class="text-xs font-bold text-ocean-600 tracking-wider block mb-1">ATHLETIC BACKSTROKE</span>
+                    <h3 class="text-lg font-bold text-ocean-800 mb-3">배영: 코어 & 파워 밸런스</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed mb-4 font-light">
+                        곧게 편 코어 라인 위로 대칭적이고 파워풀한 백 스트로크를 구사하여, 등 속근육과 뒤태 라인을 완벽하고 정교하게 바로잡습니다.
+                    </p>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-ocean-50 text-ocean-600 text-[10px] font-semibold">
+                        ✨ 곧은 바디 포스처 & 밸런스업
+                    </div>
+                </div>
+
+                <!-- 스타일 3: 스피드 평영 -->
+                <div class="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-ocean-100 shadow-sm hover:shadow-lg hover:border-ocean-600/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-ocean-50 text-ocean-600 flex items-center justify-center mb-5 group-hover:scale-105 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </div>
+                    <span class="text-xs font-bold text-ocean-600 tracking-wider block mb-1">SPEED BREASTSTROKE</span>
+                    <h3 class="text-lg font-bold text-ocean-800 mb-3">평영: 리듬과 파워풀 아웃솔</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed mb-4 font-light">
+                        팔다리의 폭발적인 리듬 일치와 콤팩트한 윕 킥(Whip Kick)을 통해 고관절 유연성과 하체 밀어내는 원동력을 단단히 가꿉니다.
+                    </p>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-ocean-50 text-ocean-600 text-[10px] font-semibold">
+                        🚀 폭발적 힙 드라이브 & 하체 순발력
+                    </div>
+                </div>
+
+                <!-- 스타일 4: 힐링 마인드 플로우 -->
+                <div class="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-ocean-100 shadow-sm hover:shadow-lg hover:border-ocean-600/40 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-ocean-50 text-sage-500 flex items-center justify-center mb-5 group-hover:scale-105 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </div>
+                    <span class="text-xs font-bold text-sage-600 tracking-wider block mb-1">RECOVERY FLOW</span>
+                    <h3 class="text-lg font-bold text-ocean-800 mb-3">회복 플로우: 평온의 아쿠아</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed mb-4 font-light">
+                        치유의 세이지 그린 철학을 담아 격렬한 수영 뒤 온전히 호흡을 가다듬으며, 부력의 지탱을 받아 정신의 안식을 만끽하는 마인드 세션입니다.
+                    </p>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-sage-50 text-sage-700 text-[10px] font-semibold">
+                        🌱 긴장 완화 & 신경계 딥 릴렉스
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. 아쿠아 플레이그라운드 (INTERACTIVE / ENTERTAINMENT SECTION) -->
+    <section id="playground" class="py-24 bg-gradient-to-b from-ocean-100/40 via-ocean-25 to-ocean-50 border-t border-ocean-200/20 fade-in-section">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-ocean-600 uppercase block mb-3">AQUA PLAYGROUND</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-ocean-800 tracking-tight mb-4">
+                    물속의 즐거움을 미리 만나보세요!
+                </h2>
+                <p class="text-slate-600 text-sm font-light">
+                    나에게 완벽히 어울리는 수영 스타일을 알아내는 심리 분석과 미니 타이밍 가속 게임을 준비했습니다.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-stretch">
+                <!-- 엔터테인먼트 1: 수영성향 성격 매칭 테스트 -->
+                <div class="bg-white/90 backdrop-blur-md p-8 rounded-[2rem] border border-ocean-100 shadow-lg shadow-ocean-100/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-bold bg-sage-50 text-sage-700 px-3 py-1 rounded-full border border-sage-200">TYPE TEST</span>
+                            <span class="text-xs text-slate-400">약 1분 소요</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-ocean-800 mb-2">물속 나의 무드 파인더</h3>
+                        <p class="text-sm text-slate-500 mb-8 font-light">간단한 3가지 성향 선택으로 최적의 스포츠 영법 무드를 매칭해 드립니다.</p>
+
+                        <!-- 테스트 진행 영역 -->
+                        <div id="mbti-container" class="space-y-6">
+                            <!-- 질문 1 -->
+                            <div class="mbti-step" id="mbti-step-1">
+                                <p class="text-sm font-bold text-ocean-800 mb-3">Q1. 힘든 하루 끝, 스트레스를 푸는 당신의 방식은?</p>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button onclick="nextMbtiStep(1, 'A')" class="p-3.5 text-xs text-left bg-ocean-25 hover:bg-ocean-100 border border-ocean-100 rounded-xl font-medium text-slate-700 transition">땀을 쫙 흘리며 하얗게 불태운다</button>
+                                    <button onclick="nextMbtiStep(1, 'B')" class="p-3.5 text-xs text-left bg-ocean-25 hover:bg-ocean-100 border border-ocean-100 rounded-xl font-medium text-slate-700 transition">조용히 사색을 즐기며 사르르 녹인다</button>
+                                </div>
+                            </div>
+                            <!-- 질문 2 -->
+                            <div class="mbti-step hidden" id="mbti-step-2">
+                                <p class="text-sm font-bold text-ocean-800 mb-3">Q2. 새로운 스포츠를 배울 때 가장 중요하게 보는 것은?</p>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button onclick="nextMbtiStep(2, 'A')" class="p-3.5 text-xs text-left bg-ocean-25 hover:bg-ocean-100 border border-ocean-100 rounded-xl font-medium text-slate-700 transition">확실한 움직임과 멋진 퍼포먼스</button>
+                                    <button onclick="nextMbtiStep(2, 'B')" class="p-3.5 text-xs text-left bg-ocean-25 hover:bg-ocean-100 border border-ocean-100 rounded-xl font-medium text-slate-700 transition">몸의 편안함과 안정적인 밸런스</button>
+                                </div>
+                            </div>
+                            <!-- 질문 3 -->
+                            <div class="mbti-step hidden" id="mbti-step-3">
+                                <p class="text-sm font-bold text-ocean-800 mb-3">Q3. 평소 물속에 들어가면 어떤 기분이 먼저 드나요?</p>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button onclick="nextMbtiStep(3, 'A')" class="p-3.5 text-xs text-left bg-ocean-25 hover:bg-ocean-100 border border-ocean-100 rounded-xl font-medium text-slate-700 transition">활기차게 가르고 나가고 싶다</button>
+                                    <button onclick="nextMbtiStep(3, 'B')" class="p-3.5 text-xs text-left bg-ocean-25 hover:bg-ocean-100 border border-ocean-100 rounded-xl font-medium text-slate-700 transition">둥둥 누워서 가만히 쉬고 싶다</button>
+                                </div>
+                            </div>
+                            <!-- 결과 화면 -->
+                            <div class="mbti-step hidden" id="mbti-result">
+                                <div class="bg-ocean-50 p-5 rounded-2xl border border-ocean-100 text-center">
+                                    <span class="text-[2.5rem] block mb-2" id="mbti-emoji">🐬</span>
+                                    <h4 class="text-lg font-bold text-ocean-800 mb-1" id="mbti-title">결과 추출 중...</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed mb-4" id="mbti-desc"></p>
+                                    <button onclick="resetMbti()" class="text-xs text-ocean-600 font-semibold border-b border-ocean-600 hover:text-ocean-800 transition">테스트 다시 하기</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 엔터테인먼트 2: 타이밍 가속 미니 게임 -->
+                <div class="bg-gradient-to-br from-ocean-900 to-ocean-950 text-white p-8 rounded-[2rem] shadow-xl relative overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold bg-white/10 px-3 py-1 rounded-full border border-white/10">MINI INTERACTIVE GAME</span>
+                            <span class="text-xs text-ocean-200">터치 또는 클릭</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-1">아쿠아 스피드 챌린지</h3>
+                        <p class="text-xs text-slate-300 font-light mb-6">최상의 리듬 타이밍에 터치하여 캐릭터를 결승선까지 보내보세요!</p>
+
+                        <!-- 게임 박스 -->
+                        <div class="bg-black/20 rounded-2xl p-4 border border-white/5 relative">
+                            <!-- 트랙 레인 -->
+                            <div class="relative h-20 bg-ocean-950/60 rounded-xl overflow-hidden border border-ocean-800/40 mb-4">
+                                <!-- 물 흔들림 효과 데코 -->
+                                <div class="absolute inset-0 bg-gradient-to-r from-ocean-600/10 to-transparent"></div>
+                                <!-- 수영 캐릭터 -->
+                                <div id="game-player" class="absolute left-4 top-1/2 -translate-y-1/2 text-2xl transition-all duration-300 ease-out">🏊‍♂️</div>
+                                <!-- 골라인 -->
+                                <div class="absolute right-4 top-1/2 -translate-y-1/2 text-xs bg-red-500/20 text-red-300 font-black px-1.5 py-1 rounded border border-red-500/30">FINISH</div>
+                            </div>
+
+                            <!-- 타이밍 바 -->
+                            <div class="h-4 bg-slate-800 rounded-full overflow-hidden relative mb-4" id="timing-track">
+                                <div class="absolute left-1/2 -translate-x-1/2 w-8 h-full bg-sage-500 animate-pulse border-x border-white/20"></div> <!-- 타겟존 -->
+                                <div id="timing-pointer" class="absolute top-0 w-2 h-full bg-white transition-all duration-75"></div> <!-- 스윙 바 -->
+                            </div>
+
+                            <!-- 버튼 영역 -->
+                            <div class="text-center">
+                                <button onclick="triggerStroke()" id="game-btn" class="px-6 py-2.5 bg-ocean-600 hover:bg-ocean-500 text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-ocean-600/20">
+                                    영법 스트로크! (Click)
+                                </button>
+                                <p class="text-[10px] text-slate-400 mt-2">화면의 흰색 바가 가운데 초록존에 왔을 때 스트로크를 누르세요!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 게임 기록 및 피드백 -->
+                    <div class="mt-6 flex justify-between items-center bg-white/5 rounded-xl px-4 py-2.5 text-xs">
+                        <span id="game-score">현재 위치: 0m</span>
+                        <span id="game-status" class="text-sage-500 font-bold">대기 중</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 스포츠가 전하는 특별한 가치 (STRENGTHS) -->
+    <section id="strengths" class="py-24 bg-gradient-to-b from-ocean-100/50 via-ocean-50 to-ocean-100/30 fade-in-section">
+        <div class="max-w-6xl mx-auto px-6">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-ocean-600 uppercase block mb-3">THE REAL SPORT ENERGY</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-ocean-800 tracking-tight leading-none">
+                        RE:FLOW에서 즐기는 스포츠다운 매력
+                    </h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-sm mt-4 md:mt-0 leading-relaxed font-light">
+                    단순한 아쿠아 풀 치료가 아닙니다. 스포츠로서 스스로 체력을 늘리고, 물속 한계를 극복해 나가며 성취하는 삶의 주도권입니다.
+                </p>
+            </div>
+
+            <!-- 핵심 강점 카드 3개 -->
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- 강점 1 -->
+                <div class="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-ocean-100 shadow-md shadow-ocean-100/20 transition-all duration-300 hover:shadow-xl hover:shadow-ocean-200/30 hover:-translate-y-1 group">
+                    <div class="w-12 h-12 rounded-2xl bg-ocean-50 text-ocean-600 flex items-center justify-center font-bold mb-6 group-hover:bg-ocean-600 group-hover:text-white transition-all">
+                        01
+                    </div>
+                    <h3 class="text-xl font-bold text-ocean-800 mb-4 flex items-center gap-2">
+                        지치지 않는 쾌감, 무충격 파워 스포츠
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 font-light">
+                        러닝이나 구기 종목처럼 지면에 발이 닿는 데서 생기는 착지 충격이 0%에 수렴하므로, 다칠 리스크 없이 최상의 기동 속도를 만끽할 수 있습니다.
+                    </p>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-400 group-hover:text-ocean-600 transition-colors">
+                        <span>세이프 플레이 보장</span>
+                        <svg class="w-4 h-4 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
+
+                <!-- 강점 2 -->
+                <div class="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-ocean-100 shadow-md shadow-ocean-100/20 transition-all duration-300 hover:shadow-xl hover:shadow-ocean-200/30 hover:-translate-y-1 group">
+                    <div class="w-12 h-12 rounded-2xl bg-ocean-50 text-ocean-600 flex items-center justify-center font-bold mb-6 group-hover:bg-ocean-600 group-hover:text-white transition-all">
+                        02
+                    </div>
+                    <h3 class="text-xl font-bold text-ocean-800 mb-4 flex items-center gap-2">
+                        아름다운 역삼각형 등과 전신 조각
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 font-light">
+                        물의 입체적 압력은 어깨, 등판, 복코어를 타이트하게 자극하여 건강한 스포츠 선수 고유의 우아하고 균형감 넘치는 근육 밸런스를 만듭니다.
+                    </p>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-400 group-hover:text-ocean-600 transition-colors">
+                        <span>보디 모델링 클래스</span>
+                        <svg class="w-4 h-4 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
+
+                <!-- 강점 3 -->
+                <div class="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-ocean-100 shadow-md shadow-ocean-100/20 transition-all duration-300 hover:shadow-xl hover:shadow-ocean-200/30 hover:-translate-y-1 group">
+                    <div class="w-12 h-12 rounded-2xl bg-ocean-50 text-ocean-600 flex items-center justify-center font-bold mb-6 group-hover:bg-ocean-600 group-hover:text-white transition-all">
+                        03
+                    </div>
+                    <h3 class="text-xl font-bold text-ocean-800 mb-4 flex items-center gap-2">
+                        성취와 몰입이 가져다주는 도파민
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 font-light">
+                        어제의 페이스보다 1초를 앞당기거나 한 바퀴를 더 완주해 낼 때 쏟아지는 아드레날린과 맑아지는 물빛 정신은 최고의 삶의 원동력입니다.
+                    </p>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-400 group-hover:text-ocean-600 transition-colors">
+                        <span>에너제틱 라이프 플로</span>
+                        <svg class="w-4 h-4 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 행동 유도 (CTA / 예약 신청 폼) -->
+    <section id="cta" class="py-24 bg-gradient-to-b from-ocean-50 via-ocean-100/50 to-ocean-200/40 relative overflow-hidden fade-in-section">
+        
+        <!-- 대형 청량한 물결 데코 백그라운드 -->
+        <div class="absolute right-0 bottom-0 w-1/2 h-1/2 bg-ocean-100 rounded-full -z-10 opacity-70 filter blur-3xl"></div>
+
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-gradient-to-br from-ocean-800 via-ocean-900 to-ocean-950 text-white rounded-[2.5rem] p-8 md:p-16 relative overflow-hidden shadow-2xl border border-white/5">
+                
+                <!-- 물결 장식 아우라 -->
+                <div class="absolute top-0 right-0 w-80 h-80 bg-ocean-600/20 rounded-full filter blur-3xl"></div>
+
+                <div class="max-w-2xl mx-auto text-center mb-12">
+                    <span class="text-xs font-semibold tracking-widest text-ocean-200 uppercase block mb-3">EXPERIENCE RE:FLOW</span>
+                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">
+                        망설임은 끝났습니다,<br>다이내믹한 도약을 예약해 보세요
+                    </h2>
+                    <p class="text-slate-300 text-sm md:text-base leading-relaxed font-light">
+                        스포티한 체력 강화 목표부터 부드러운 안식 릴렉스 세션까지, 라이프스타일에 맞춘 첫 레슨을 조율해 드립니다. 지금 신청해 주세요.
+                    </p>
+                </div>
+
+                <!-- 신청 폼 -->
+                <form id="consult-form" onsubmit="handleFormSubmit(event)" class="max-w-lg mx-auto space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">성함</label>
+                        <input type="text" id="form-name" required class="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-ocean-200 focus:ring-1 focus:ring-ocean-200 transition placeholder:text-white/40" placeholder="성함을 입력하세요">
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">연락처</label>
+                            <input type="tel" id="form-phone" required class="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-ocean-200 focus:ring-1 focus:ring-ocean-200 transition placeholder:text-white/40" placeholder="010-0000-0000">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">선호하는 운동 목표</label>
+                            <select id="form-interest" class="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/20 text-slate-300 focus:outline-none focus:border-ocean-200 focus:ring-1 focus:ring-ocean-200 transition">
+                                <option class="text-slate-800" value="spine">스피드 가속 & 전신 칼로리 번</option>
+                                <option class="text-slate-800" value="knee">체중 부담 경감 & 무릎/허리 안전 운동</option>
+                                <option class="text-slate-800" value="rehab">전신 피지컬 밸런스 트레이닝</option>
+                                <option class="text-slate-800" value="mind">근지구력 수영 마인드 디톡스</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2 pt-2">
+                        <input type="checkbox" id="form-agree" required class="mt-1 rounded border-white/20 bg-white/10 text-ocean-600 focus:ring-0">
+                        <label for="form-agree" class="text-xs text-slate-300 leading-normal cursor-pointer select-none">
+                            개인정보 수집 및 예약 안내 동의 (필수)
+                        </label>
+                    </div>
+                    <button type="submit" class="w-full h-14 bg-gradient-to-r from-ocean-600 to-ocean-600/90 hover:from-ocean-600/90 hover:to-ocean-600 text-white font-bold rounded-xl shadow-lg shadow-ocean-600/20 transition-all duration-200 hover:-translate-y-0.5 mt-4">
+                        무료 트라이얼 세션 신청하기
+                    </button>
+                </form>
+
+                <!-- 성공 메세지 -->
+                <div id="form-success" class="hidden max-w-lg mx-auto bg-ocean-600/10 border border-ocean-600/30 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 rounded-full bg-ocean-600 text-white flex items-center justify-center mx-auto mb-4 shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-1 text-white">체험 신청 성공!</h3>
+                    <p class="text-sm text-slate-200 leading-relaxed font-light">
+                        감사합니다! 가장 가까운 지점의 전문 헤드코치를 매칭하여 최우선 예약을 돕도록 연락드리겠습니다.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-ocean-950 text-slate-400 py-16 border-t border-ocean-900/60">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 text-white">
+                        <div class="w-8 h-8 rounded-full bg-ocean-600 flex items-center justify-center text-white shadow-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 fill-current text-white" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.9c-2.31-.44-4.14-2.27-4.58-4.58H8.5c.41 1.08 1.25 1.92 2.33 2.33v2.25zm.1-5.4H6.5c.41-1.08 1.25-1.92 2.33-2.33v2.33zm1.8 5.4v-2.25c1.08-.41 1.92-1.25 2.33-2.33h2.08c-.44 2.31-2.27 4.14-4.58 4.58zM15.1 11h2.4c-.41 1.08-1.25 1.92-2.33 2.33v-2.33z"/>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-bold tracking-wider text-white">RE:FLOW</span>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed font-light">
+                        안전한 한계 초월과 웰니스 회복을 꿈꾸는 라이프스타일 수영 브랜드. <br>더 생동감 있고 자유로운 물속 궤적을 제시합니다.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">서비스</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#problem" class="hover:text-white transition">스타터 진단 가이드</a></li>
+                        <li><a href="#solution" class="hover:text-white transition">아쿠아 피트니스 이점</a></li>
+                        <li><a href="#styles" class="hover:text-white transition">영법 밸런싱 가이드</a></li>
+                        <li><a href="#strengths" class="hover:text-white transition">스포츠 혜택 설계</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">브랜드 철학</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#" class="hover:text-white transition">액티브(Active) 에코</a></li>
+                        <li><a href="#" class="hover:text-white transition">마인드(Mindful) 케어</a></li>
+                        <li><a href="#" class="hover:text-white transition">프로페셔널(Professional) 코칭</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">고객지원</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-2 font-light">
+                        평일 오전 10시 - 오후 6시 (공휴일 휴무)<br>
+                        이메일: support@reflow-swim.com
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-ocean-900/60 text-center md:flex md:justify-between md:items-center text-xs text-slate-600">
+                <p>© 2026 RE:FLOW. All rights reserved.</p>
+                <div class="flex justify-center space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-slate-400 transition">이용약관</a>
+                    <a href="#" class="hover:text-slate-400 transition">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTION SCRIPTS -->
+    <script>
+        // 1. 헤더 배경 전환 효과
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md', 'bg-ocean-25/95');
+                header.classList.remove('bg-ocean-25/90');
+            } else {
+                header.classList.remove('shadow-md', 'bg-ocean-25/95');
+                header.classList.add('bg-ocean-25/90');
+            }
+        });
+
+        // 2. 자가진단 인터랙션 로직
+        const selectedSymptoms = new Set();
+        
+        function toggleDiagnosis(button) {
+            const checkBox = button.querySelector('.check-box');
+            const isSelected = button.classList.contains('border-ocean-600');
+            const symptomText = button.querySelector('span:not(.check-box)').innerText;
+
+            if (!isSelected) {
+                button.classList.remove('border-slate-200');
+                button.classList.add('border-ocean-600', 'bg-ocean-100/30');
+                checkBox.classList.remove('border-slate-300', 'bg-slate-50');
+                checkBox.classList.add('border-ocean-600', 'bg-ocean-600');
+                selectedSymptoms.add(symptomText);
+            } else {
+                button.classList.add('border-slate-200');
+                button.classList.remove('border-ocean-600', 'bg-ocean-100/30');
+                checkBox.classList.add('border-slate-300', 'bg-slate-50');
+                checkBox.classList.remove('border-ocean-600', 'bg-ocean-600');
+                selectedSymptoms.delete(symptomText);
+            }
+
+            updateDiagnosisResult();
+        }
+
+        function updateDiagnosisResult() {
+            const resultBox = document.getElementById('diagnosis-result');
+            const resultText = document.getElementById('diagnosis-result-text');
+            const count = selectedSymptoms.size;
+
+            if (count === 0) {
+                resultBox.classList.add('hidden');
+            } else {
+                resultBox.classList.remove('hidden');
+                if (count >= 3) {
+                    resultText.innerHTML = "<strong>[풀타임 액티브 수영 솔루션 권장]</strong> 신체 부담 없이 폭발적인 유산소 운동 및 전신 근력 증진이 절실한 상태입니다. 물 저항을 활용해 매일 고칼로리를 소모하고, 신체 밸런스 업과 관절 해방을 직접 경험할 수 있는 최적의 프로그램 예약을 도와드리겠습니다.";
+                } else if (count >= 1) {
+                    resultText.innerHTML = "<strong>[마인드풀 라이프 트레이닝 추천]</strong> 기초 유산소 활력 보강과 릴렉스 효과를 고루 맛보고 싶어 하십니다. 안전한 가속 테크닉을 결합한 유람식 수영 트레이닝으로 가벼운 체중 관리와 깊은 수면 유도가 모두 가능합니다.";
+                }
+            }
+        }
+
+        // 3. 폼 양식 제출 비동기 연출
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = document.getElementById('consult-form');
+            const successMsg = document.getElementById('form-success');
+            
+            form.classList.add('opacity-50', 'pointer-events-none');
+            
+            setTimeout(() => {
+                form.classList.add('hidden');
+                successMsg.classList.remove('hidden');
+            }, 900);
+        }
+
+        // 4. 스크롤 페이드인 이펙트
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 5. 물속 무드 파인더 (MBTI 성향 테스트) 로직
+        const mbtiAnswers = [];
+        function nextMbtiStep(currentStep, answer) {
+            mbtiAnswers.push(answer);
+            
+            document.getElementById(`mbti-step-${currentStep}`).classList.add('hidden');
+            
+            if (currentStep < 3) {
+                document.getElementById(`mbti-step-${currentStep + 1}`).classList.remove('hidden');
+            } else {
+                showMbtiResult();
+            }
+        }
+
+        function showMbtiResult() {
+            const resultBox = document.getElementById('mbti-result');
+            const emojiEl = document.getElementById('mbti-emoji');
+            const titleEl = document.getElementById('mbti-title');
+            const descEl = document.getElementById('mbti-desc');
+            
+            resultBox.classList.remove('hidden');
+            
+            // 단순 성향 분석 매핑 조합식
+            const resultKey = mbtiAnswers.join('');
+            if (resultKey.includes('AAA')) {
+                emojiEl.textContent = "🦈";
+                titleEl.textContent = "에너제틱 리프 샤크 (자유형 추천)";
+                descEl.textContent = "당신은 지치지 않는 에너지와 가속을 통해 스포츠 쾌감을 얻는 유형입니다! 폭발적인 유산소와 전신 근육 빌드가 어울립니다.";
+            } else if (resultKey.includes('BBB') || resultKey === 'BBA') {
+                emojiEl.textContent = "🐢";
+                titleEl.textContent = "평화로운 심해 바다거북 (회복 플로우 추천)";
+                descEl.textContent = "물결의 흔들림에 온전히 몸을 맡기며 일상의 스트레스를 고요하게 리셋하는 정적이고 평화로운 힐링 수영이 최적입니다.";
+            } else if (resultKey.includes('B')) {
+                emojiEl.textContent = "🐬";
+                titleEl.textContent = "스마트 크루징 돌고래 (배영 추천)";
+                descEl.textContent = "안정적인 바디 포스처와 함께 기분 좋은 상체 유연성을 늘리며 균형 잡힌 스포츠를 설계하는 현명한 스타일입니다.";
+            } else {
+                emojiEl.textContent = "🐧";
+                titleEl.textContent = "스피디 펭귄 레이서 (평영 추천)";
+                descEl.textContent = "탄력적인 리듬과 경쾌한 킥을 기반으로 하체 근력과 유연성을 동시에 가동하여 스릴 있는 드라이브를 즐기는 영법이 추천됩니다.";
+            }
+        }
+
+        function resetMbti() {
+            mbtiAnswers.length = 0;
+            document.getElementById('mbti-result').classList.add('hidden');
+            document.getElementById('mbti-step-1').classList.remove('hidden');
+            document.getElementById('mbti-step-2').classList.add('hidden');
+            document.getElementById('mbti-step-3').classList.add('hidden');
+        }
+
+        // 6. 아쿠아 스피드 타이밍 미니 게임 로직
+        let pointerPosition = 0;
+        let pointerDirection = 1;
+        let speedProgress = 0;
+        let gameActive = true;
+        let gameLoopInterval;
+
+        function runGameLoop() {
+            const pointer = document.getElementById('timing-pointer');
+            const trackWidth = document.getElementById('timing-track').offsetWidth;
+            
+            gameLoopInterval = setInterval(() => {
+                if (!gameActive) return;
+                
+                pointerPosition += 4 * pointerDirection;
+                if (pointerPosition >= (trackWidth - 8) || pointerPosition <= 0) {
+                    pointerDirection *= -1;
+                }
+                pointer.style.left = pointerPosition + 'px';
+            }, 16);
+        }
+
+        function triggerStroke() {
+            if (!gameActive) {
+                // 게임 리셋 상태에서 클릭 시 재시작
+                resetSwimGame();
+                return;
+            }
+
+            const trackWidth = document.getElementById('timing-track').offsetWidth;
+            const targetCenter = trackWidth / 2;
+            const pointerCenter = pointerPosition + 4;
+            const distance = Math.abs(targetCenter - pointerCenter);
+            
+            const player = document.getElementById('game-player');
+            const statusText = document.getElementById('game-status');
+            const scoreText = document.getElementById('game-score');
+            
+            // 판정 범위 설정 (가운데 타겟존 35px 이내)
+            if (distance < 24) {
+                speedProgress += 20;
+                statusText.textContent = "Perfect Stroke! ⚡";
+                statusText.className = "text-sage-500 font-bold";
+                player.style.left = `calc(${speedProgress}% + 16px)`;
+            } else {
+                statusText.textContent = "Miss Timing.. 💦";
+                statusText.className = "text-red-400 font-medium";
+            }
+
+            scoreText.textContent = `현재 위치: ${Math.floor(speedProgress / 1.1)}m`;
+
+            // 목표 도달 판정
+            if (speedProgress >= 90) {
+                gameActive = false;
+                statusText.textContent = "골인 성공! 🏆 완벽한 리듬!";
+                statusText.className = "text-yellow-400 font-extrabold animate-bounce";
+                document.getElementById('game-btn').textContent = "한 번 더 도전하기";
+                clearInterval(gameLoopInterval);
+            }
+        }
+
+        function resetSwimGame() {
+            speedProgress = 0;
+            gameActive = true;
+            document.getElementById('game-player').style.left = '16px';
+            document.getElementById('game-status').textContent = "준비 완료!";
+            document.getElementById('game-status').className = "text-sage-500 font-bold";
+            document.getElementById('game-score').textContent = "현재 위치: 0m";
+            document.getElementById('game-btn').textContent = "영법 스트로크! (Click)";
+            runGameLoop();
+        }
+
+        // 게임 자동 시작
+        window.onload = function() {
+            runGameLoop();
+        }
+    </script>
+</body>
+</html>
